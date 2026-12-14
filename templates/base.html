@@ -1,0 +1,84 @@
+/*
+  CONTRACT FOR BACKEND (urls.py) - base.html depends on these URL names:
+    login            -> /login/
+    logout           -> /logout/   (logout is a POST form; must accept POST, redirect to 'login')
+    register         -> /register/
+    appointment_list -> /appointments/
+    medication_list  -> /medications/
+  All templates must {% extends "base.html" %} and fill {% block title %} and {% block content %}.
+  Use Django messages (messages.success / messages.error) for alerts.
+*/
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CareTrack{% endblock %} | CareTrack</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    {# Reverse lookups use "as" so the page still renders even if a URL name is not defined yet #}
+    {% url 'appointment_list' as appointment_list_url %}
+    {% url 'medication_list' as medication_list_url %}
+    {% url 'login' as login_url %}
+    {% url 'register' as register_url %}
+    {% url 'logout' as logout_url %}
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="{% if user.is_authenticated %}{% firstof appointment_list_url '/' %}{% else %}{% firstof login_url '/' %}{% endif %}">
+                CareTrack
+            </a>
+
+            <ul class="nav-links">
+                {% if user.is_authenticated %}
+                    <li>
+                        <a href="{{ appointment_list_url }}"
+                           class="{% if appointment_list_url and request.path|slice:':14' == '/appointments/' %}active{% endif %}">
+                            Appointments
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ medication_list_url }}"
+                           class="{% if medication_list_url and request.path|slice:':13' == '/medications/' %}active{% endif %}">
+                            Medications
+                        </a>
+                    </li>
+                    <li class="nav-user">Hello, {{ user.get_username }}</li>
+                    <li>
+                        <form method="post" action="{{ logout_url }}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-button">Logout</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{{ login_url }}">Sign In</a></li>
+                    <li><a href="{{ register_url }}">Register</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="messages" role="status" aria-live="polite">
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags %}{{ message.tags }}{% else %}info{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main id="main-content" class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>CareTrack &middot; Appointment and medication tracking</p>
+    </footer>
+</body>
+</html>
