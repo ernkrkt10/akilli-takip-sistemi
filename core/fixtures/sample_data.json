@@ -1,0 +1,83 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "username": "patient1",
+      "password": "pbkdf2_sha256$600000$dummyhash1$testpassword1234567890=",
+      "is_active": true
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "username": "patient2",
+      "password": "pbkdf2_sha256$600000$dummyhash2$testpassword1234567890=",
+      "is_active": true
+    }
+  },
+  {
+    "model": "core.appointment",
+    "pk": 1,
+    "fields": {
+      "owner": 1,
+      "date": "2026-12-20",
+      "time": "09:30:00",
+      "doctor_or_clinic": "Dr. Ayse Yilmaz - Kardiyoloji",
+      "reason": "Rutin kalp kontrolu"
+    }
+  },
+  {
+    "model": "core.appointment",
+    "pk": 2,
+    "fields": {
+      "owner": 1,
+      "date": "2026-12-25",
+      "time": "14:00:00",
+      "doctor_or_clinic": "Dr. Mehmet Kaya - Dahiliye",
+      "reason": "Kan tahlili sonuclari"
+    }
+  },
+  {
+    "model": "core.appointment",
+    "pk": 3,
+    "fields": {
+      "owner": 2,
+      "date": "2026-12-22",
+      "time": "11:15:00",
+      "doctor_or_clinic": "Goz Hastaliklari Klinigi",
+      "reason": "Yillik goz muayenesi"
+    }
+  },
+  {
+    "model": "core.medicationplan",
+    "pk": 1,
+    "fields": {
+      "owner": 1,
+      "medication_name": "Coraspin 100mg",
+      "instructions": "Sabah kahvaltidan sonra tok karnina 1 tablet",
+      "planned_times": "09:00"
+    }
+  },
+  {
+    "model": "core.medicationplan",
+    "pk": 2,
+    "fields": {
+      "owner": 1,
+      "medication_name": "Beloc Zok 50mg",
+      "instructions": "Aksam yemeginden sonra 1 tablet",
+      "planned_times": "20:00"
+    }
+  },
+  {
+    "model": "core.medicationplan",
+    "pk": 3,
+    "fields": {
+      "owner": 2,
+      "medication_name": "Devit-3 Damla",
+      "instructions": "Oglen yemegi ile 5 damla",
+      "planned_times": "13:00"
+    }
+  }
+]
