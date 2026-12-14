@@ -6,6 +6,13 @@ from core.views.appointment_views import (
     appointment_update,
 )
 from core.views.auth_views import login_view, logout_view, register_view
+from core.views.medication_views import (
+    dose_record_create,
+    medication_create,
+    medication_delete,
+    medication_list,
+    medication_update,
+)
 
 urlpatterns = [
     path('register/', register_view, name='register'),
@@ -15,4 +22,9 @@ urlpatterns = [
     path('appointments/create/', appointment_create, name='appointment_create'),
     path('appointments/<int:pk>/edit/', appointment_update, name='appointment_update'),
     path('appointments/<int:pk>/delete/', appointment_delete, name='appointment_delete'),
+    path('medications/', medication_list, name='medication_list'),
+    path('medications/create/', medication_create, name='medication_create'),
+    path('medications/<int:pk>/edit/', medication_update, name='medication_update'),
+    path('medications/<int:pk>/delete/', medication_delete, name='medication_delete'),
+    path('medications/<int:pk>/dose/', dose_record_create, name='dose_record_create'),
 ]
