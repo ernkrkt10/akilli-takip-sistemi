@@ -1,1 +1,70 @@
-<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Kay�t Ol</button></form>
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="card card-narrow">
+    <h1>Create Account</h1>
+
+    {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">
+            {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group {% if form.username.errors %}has-error{% endif %}">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username.errors }}
+            <input type="text"
+                   name="{{ form.username.html_name }}"
+                   id="{{ form.username.id_for_label }}"
+                   value="{{ form.username.value|default_if_none:'' }}"
+                   autocomplete="username"
+                   autofocus>
+        </div>
+
+        <div class="form-group {% if form.email.errors %}has-error{% endif %}">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            {{ form.email.errors }}
+            <input type="email"
+                   name="{{ form.email.html_name }}"
+                   id="{{ form.email.id_for_label }}"
+                   value="{{ form.email.value|default_if_none:'' }}"
+                   autocomplete="email">
+        </div>
+
+        <div class="form-group {% if form.password1.errors %}has-error{% endif %}">
+            <label for="{{ form.password1.id_for_label }}">Password</label>
+            {{ form.password1.errors }}
+            <input type="password"
+                   name="{{ form.password1.html_name }}"
+                   id="{{ form.password1.id_for_label }}"
+                   autocomplete="new-password">
+            {% if form.password1.help_text %}
+                <small>{{ form.password1.help_text|safe }}</small>
+            {% endif %}
+        </div>
+
+        <div class="form-group {% if form.password2.errors %}has-error{% endif %}">
+            <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+            {{ form.password2.errors }}
+            <input type="password"
+                   name="{{ form.password2.html_name }}"
+                   id="{{ form.password2.id_for_label }}"
+                   autocomplete="new-password">
+            {% if form.password2.help_text %}
+                <small>{{ form.password2.help_text }}</small>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url 'login' %}">Sign in here</a></p>
+</div>
+{% endblock %}
