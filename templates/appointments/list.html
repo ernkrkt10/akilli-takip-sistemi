@@ -1,1 +1,47 @@
-<ul>{% for a in appointments %}<li>{{ a.doctor_or_clinic }} - {{ a.date }} {{ a.time }}</li>{% endfor %}</ul>
+{% extends "base.html" %}
+
+{% block title %}Appointments{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>My Appointments</h1>
+    <a href="{% url 'appointment_create' %}" class="btn btn-primary">+ Add Appointment</a>
+</div>
+
+{% if appointments %}
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Doctor / Clinic</th>
+                    <th scope="col">Reason</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.date|date:"d.m.Y" }}</td>
+                        <td>{{ appointment.time|time:"H:i" }}</td>
+                        <td>{{ appointment.doctor_or_clinic }}</td>
+                        <td>{{ appointment.reason|linebreaksbr }}</td>
+                        <td>
+                            <div class="actions">
+                                <a href="{% url 'appointment_update' appointment.pk %}" class="btn btn-secondary">Edit</a>
+                                <a href="{% url 'appointment_delete' appointment.pk %}" class="btn btn-danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="card empty-state">
+        <p>You have no appointments yet.</p>
+        <a href="{% url 'appointment_create' %}" class="btn btn-primary">Add your first appointment</a>
+    </div>
+{% endif %}
+{% endblock %}

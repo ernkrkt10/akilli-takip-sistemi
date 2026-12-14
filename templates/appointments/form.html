@@ -1,1 +1,50 @@
-<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Kaydet</button></form>
+{% extends "base.html" %}
+
+{% block title %}{% if appointment %}Edit Appointment{% else %}New Appointment{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card card-narrow">
+    <h1>{% if appointment %}Edit Appointment{% else %}New Appointment{% endif %}</h1>
+
+    {% if form.non_field_errors %}
+        <div class="form-errors" role="alert">
+            {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group {% if form.date.errors %}has-error{% endif %}">
+            <label for="{{ form.date.id_for_label }}">Date</label>
+            {{ form.date.errors }}
+            {{ form.date }}
+        </div>
+
+        <div class="form-group {% if form.time.errors %}has-error{% endif %}">
+            <label for="{{ form.time.id_for_label }}">Time</label>
+            {{ form.time.errors }}
+            {{ form.time }}
+        </div>
+
+        <div class="form-group {% if form.doctor_or_clinic.errors %}has-error{% endif %}">
+            <label for="{{ form.doctor_or_clinic.id_for_label }}">Doctor / Clinic</label>
+            {{ form.doctor_or_clinic.errors }}
+            {{ form.doctor_or_clinic }}
+        </div>
+
+        <div class="form-group {% if form.reason.errors %}has-error{% endif %}">
+            <label for="{{ form.reason.id_for_label }}">Reason</label>
+            {{ form.reason.errors }}
+            {{ form.reason }}
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a href="{% url 'appointment_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
