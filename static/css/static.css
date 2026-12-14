@@ -1,0 +1,308 @@
+/* ==========================================================
+   CareTrack - high-contrast, large-font stylesheet (65+ friendly)
+   Shared class names used by all templates:
+   .container .card .page-header .btn .btn-primary .btn-secondary
+   .btn-danger .btn-success .btn-warning .data-table .form-group
+   .form-errors .field-error .alert-* .actions .empty-state .badge
+   ========================================================== */
+
+:root {
+    --bg: #ffffff;
+    --surface: #f4f6f8;
+    --text: #111111;
+    --text-muted: #333333;
+    --primary: #0a3d91;
+    --primary-hover: #072b66;
+    --success: #0b6b2b;
+    --warning: #8a4b00;
+    --danger: #a30000;
+    --border: #1a1a1a;
+    --focus: #ffbf00;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 20px; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+h2 { font-size: 1.6rem; margin: 1.5rem 0 0.75rem; }
+h3 { font-size: 1.3rem; }
+
+a { color: var(--primary); text-decoration: underline; }
+a:hover { color: var(--primary-hover); }
+
+/* Strong, visible keyboard focus */
+a:focus, button:focus, input:focus, select:focus, textarea:focus {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    background: var(--focus);
+    color: #000;
+    padding: 0.75rem 1rem;
+    z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- Header / Navbar ---------- */
+.site-header { background: var(--primary); border-bottom: 4px solid var(--border); }
+
+.navbar {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+.brand:hover { color: #ffffff; text-decoration: underline; }
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links a, .nav-button {
+    display: inline-block;
+    color: #ffffff;
+    background: transparent;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: inherit;
+    text-decoration: none;
+    padding: 0.6rem 1rem;
+    border: 2px solid #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.nav-links a:hover, .nav-button:hover,
+.nav-links a.active {
+    background: #ffffff;
+    color: var(--primary);
+}
+
+.nav-user { color: #ffffff; font-size: 1.05rem; padding: 0 0.5rem; }
+.logout-form { margin: 0; }
+
+/* ---------- Layout ---------- */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+    flex: 1;
+}
+
+.card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-narrow { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.page-header h1 { margin: 0; }
+
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.site-footer {
+    background: var(--surface);
+    border-top: 2px solid var(--border);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.site-footer p { margin: 0; }
+
+/* ---------- Messages (Django messages framework) ---------- */
+.messages { max-width: 1100px; margin: 1rem auto 0; padding: 0 1rem; width: 100%; }
+
+.alert {
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    border: 3px solid;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+.alert-success { background: #e3f5e8; color: var(--success); border-color: var(--success); }
+.alert-info    { background: #e4edfb; color: var(--primary); border-color: var(--primary); }
+.alert-warning { background: #fff1dc; color: var(--warning); border-color: var(--warning); }
+.alert-danger  { background: #fde6e6; color: var(--danger);  border-color: var(--danger); }
+.alert-debug   { background: #eeeeee; color: #222; border-color: #222; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.8rem 1.4rem;
+    border: 3px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    min-height: 48px;
+    background: #ffffff;
+    color: var(--text);
+}
+.btn:hover { text-decoration: none; filter: brightness(0.92); }
+
+.btn-primary   { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+.btn-primary:hover { color: #ffffff; }
+.btn-success   { background: var(--success); color: #ffffff; border-color: var(--success); }
+.btn-success:hover { color: #ffffff; }
+.btn-warning   { background: var(--warning); color: #ffffff; border-color: var(--warning); }
+.btn-warning:hover { color: #ffffff; }
+.btn-danger    { background: var(--danger);  color: #ffffff; border-color: var(--danger); }
+.btn-danger:hover { color: #ffffff; }
+.btn-secondary { background: #ffffff; color: var(--text); border-color: var(--border); }
+
+.btn-block { display: block; width: 100%; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.actions form { margin: 0; }
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: 1.25rem; }
+
+.form-group label, label {
+    display: block;
+    font-weight: bold;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+}
+
+input[type="text"], input[type="email"], input[type="password"],
+input[type="date"], input[type="time"], input[type="number"],
+select, textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1.15rem;
+    padding: 0.7rem;
+    border: 3px solid var(--border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--text);
+}
+textarea { min-height: 120px; resize: vertical; }
+
+.helptext, .form-group small {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Field-level validation errors (Django renders {{ field.errors }} as ul.errorlist) */
+.errorlist {
+    list-style: none;
+    margin: 0 0 0.5rem;
+    padding: 0;
+}
+.errorlist li, .field-error {
+    background: #fde6e6;
+    color: var(--danger);
+    border-left: 8px solid var(--danger);
+    font-weight: bold;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.3rem;
+}
+.form-errors {
+    background: #fde6e6;
+    color: var(--danger);
+    border: 3px solid var(--danger);
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    font-weight: bold;
+}
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea { border-color: var(--danger); background: #fff5f5; }
+
+/* ---------- Tables ---------- */
+.table-wrap { overflow-x: auto; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 1.1rem;
+}
+.data-table th, .data-table td {
+    border: 2px solid var(--border);
+    padding: 0.8rem;
+    text-align: left;
+    vertical-align: top;
+}
+.data-table th { background: var(--primary); color: #ffffff; }
+.data-table tr:nth-child(even) td { background: var(--surface); }
+.data-table .actions { margin-top: 0; }
+
+/* ---------- Status badges (dose tracking) ---------- */
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: bold;
+    border: 2px solid;
+    font-size: 1rem;
+}
+.badge-taken     { background: #e3f5e8; color: var(--success); border-color: var(--success); }
+.badge-skipped   { background: #fde6e6; color: var(--danger);  border-color: var(--danger); }
+.badge-postponed { background: #fff1dc; color: var(--warning); border-color: var(--warning); }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    html { font-size: 18px; }
+    .navbar { flex-direction: column; align-items: flex-start; }
+    .btn { width: 100%; }
+    .actions { flex-direction: column; }
+}
