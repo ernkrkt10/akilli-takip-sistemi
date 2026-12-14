@@ -1,4 +1,4 @@
-from locust import HttpUser, task, between
+﻿from locust import HttpUser, task, between
 
 
 class CareTrackUser(HttpUser):
@@ -6,8 +6,8 @@ class CareTrackUser(HttpUser):
 
     @task
     def view_appointments(self):
-        self.client.get("/appointments/", catch_response=True)
+        self.client.get("/appointments/")
 
     @task
     def view_medications(self):
-        self.client.get("/medications/", catch_response=True)
+        self.client.get("/medications/")
