@@ -1,1 +1,146 @@
-<ul>{% for p in plans %}<li>{{ p.medication_name }} - {{ p.planned_times }}</li>{% endfor %}</ul>
+
+{% extends "base.html" %}
+
+{% block title %}My Medication Plans{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>My Medication Plans</h1>
+        <p>Manage your medications and track your doses.</p>
+    </div>
+
+    <a href="{% url 'medication_create' %}" class="btn btn-primary">
+        + Add Medication
+    </a>
+</div>
+
+
+{% if plans %}
+
+    {% for plan in plans %}
+
+        <section class="card">
+
+            <h2>{{ plan.medication_name }}</h2>
+
+            <div class="form-group">
+                <strong>Instructions:</strong>
+                <p>{{ plan.instructions|linebreaksbr }}</p>
+            </div>
+
+            <div class="form-group">
+                <strong>Planned Times:</strong>
+                <p>{{ plan.planned_times }}</p>
+            </div>
+
+
+            <!-- Edit and Delete Actions -->
+
+            <div class="actions">
+
+                <a href="{% url 'medication_update' plan.pk %}"
+                   class="btn btn-secondary">
+                    Edit
+                </a>
+
+                <a href="{% url 'medication_delete' plan.pk %}"
+                   class="btn btn-danger">
+                    Delete
+                </a>
+
+            </div>
+
+
+            <hr>
+
+            <!-- Dose Status Tracking -->
+
+            <h3>Record Medication Status</h3>
+
+            <p>Select the status of your dose:</p>
+
+            <div class="actions">
+
+                <form method="post"
+                      action="{% url 'dose_record_create' plan.pk %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="status"
+                           value="Taken">
+
+                    <button type="submit" class="btn btn-success">
+                        Taken
+                    </button>
+
+                </form>
+
+
+                <form method="post"
+                      action="{% url 'dose_record_create' plan.pk %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="status"
+                           value="Skipped">
+
+                    <button type="submit" class="btn btn-danger">
+                        Skipped
+                    </button>
+
+                </form>
+
+
+                <form method="post"
+                      action="{% url 'dose_record_create' plan.pk %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="status"
+                           value="Postponed">
+
+                    <button type="submit" class="btn btn-warning">
+                        Postponed
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <hr>
+
+            <!-- Dose Tracking History -->
+
+            {% include "medications/tracking.html" %}
+
+        </section>
+
+    {% endfor %}
+
+
+{% else %}
+
+    <div class="card empty-state">
+
+        <h2>No Medication Plans Yet</h2>
+
+        <p>
+            You have not added any medication plans yet.
+        </p>
+
+        <a href="{% url 'medication_create' %}"
+           class="btn btn-primary">
+            Add Your First Medication
+        </a>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
