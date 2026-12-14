@@ -1,4 +1,4 @@
-/*
+{% comment %}
   CONTRACT FOR BACKEND (urls.py) - base.html depends on these URL names:
     login            -> /login/
     logout           -> /logout/   (logout is a POST form; must accept POST, redirect to 'login')
@@ -7,7 +7,7 @@
     medication_list  -> /medications/
   All templates must {% extends "base.html" %} and fill {% block title %} and {% block content %}.
   Use Django messages (messages.success / messages.error) for alerts.
-*/
+{% endcomment %}
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
