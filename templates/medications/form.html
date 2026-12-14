@@ -1,1 +1,72 @@
-<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Kaydet</button></form>
+
+{% extends "base.html" %}
+
+{% block title %}{{ action }} Medication{% endblock %}
+
+{% block content %}
+
+<div class="card card-narrow">
+
+    <h1>
+        {% if plan %}
+            Edit Medication Plan
+        {% else %}
+            Add Medication Plan
+        {% endif %}
+    </h1>
+
+    <p>
+        Enter your medication details according to the
+        instructions provided by your healthcare professional.
+    </p>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+
+            <div class="form-group{% if field.errors %} has-error{% endif %}">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <div class="actions">
+
+            <button type="submit" class="btn btn-primary">
+                {{ action }} Medication
+            </button>
+
+            <a href="{% url 'medication_list' %}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+
+<div class="tracking-section">
+
+    <h3>Dose Tracking History</h3>
+
+    {% with records=plan.dose_records.all %}
+
+        {% if records %}
+
+            <div class="table-wrap">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Recorded At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                            <tr>
+                                <td>
+                                    <span class="badge badge-{{ record.status|lower }}">
+                                        {{ record.get_status_display }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ record.recorded_at|date:"d M Y, H:i" }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p class="empty-state">
+                No dose records available yet.
+            </p>
+
+        {% endif %}
+
+    {% endwith %}
+
+</div>
