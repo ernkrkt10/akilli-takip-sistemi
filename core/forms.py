@@ -8,8 +8,8 @@ class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField(
         required=True,
         error_messages={
-            'required': 'E-posta adresi zorunludur.',
-            'invalid': 'Lütfen geçerli bir e-posta adresi girin.',
+            'required': 'Email address is required.',
+            'invalid': 'Please enter a valid email address.',
         }
     )
 
@@ -18,31 +18,31 @@ class UserRegistrationForm(UserCreationForm):
         fields = ('username', 'email')
         error_messages = {
             'username': {
-                'required': 'Kullanıcı adı zorunludur.',
-                'unique': 'Bu kullanıcı adı zaten alınmış.',
+                'required': 'Username is required.',
+                'unique': 'This username is already taken.',
             }
         }
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
         if User.objects.filter(email=email).exists():
-            raise forms.ValidationError('Bu e-posta adresi ile zaten kayıt olunmuş.')
+            raise forms.ValidationError('An account with this email address already exists.')
         return email
 
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(
         required=True,
-        error_messages={'required': 'Lütfen kullanıcı adınızı girin.'}
+        error_messages={'required': 'Please enter your username.'}
     )
     password = forms.CharField(
         widget=forms.PasswordInput,
         required=True,
-        error_messages={'required': 'Lütfen şifrenizi girin.'}
+        error_messages={'required': 'Please enter your password.'}
     )
     error_messages = {
-        'invalid_login': 'Kullanıcı adı veya şifre hatalı. Lütfen tekrar deneyin.',
-        'inactive': 'Bu hesap aktif değil.',
+        'invalid_login': 'Invalid username or password. Please try again.',
+        'inactive': 'This account is inactive.',
     }
 
 
@@ -56,18 +56,18 @@ class AppointmentForm(forms.ModelForm):
         }
         error_messages = {
             'date': {
-                'required': 'Randevu tarihi zorunludur.',
-                'invalid': 'Lütfen geçerli bir tarih girin.',
+                'required': 'Appointment date is required.',
+                'invalid': 'Please enter a valid date.',
             },
             'time': {
-                'required': 'Randevu saati zorunludur.',
-                'invalid': 'Lütfen geçerli bir saat girin.',
+                'required': 'Appointment time is required.',
+                'invalid': 'Please enter a valid time.',
             },
             'doctor_or_clinic': {
-                'required': 'Doktor veya klinik adı zorunludur.',
+                'required': 'Doctor or clinic name is required.',
             },
             'reason': {
-                'required': 'Randevu nedeni zorunludur.',
+                'required': 'Reason for the appointment is required.',
             },
         }
 
@@ -77,18 +77,18 @@ class MedicationPlanForm(forms.ModelForm):
         model = MedicationPlan
         fields = ['medication_name', 'instructions', 'planned_times']
         widgets = {
-            'medication_name': forms.TextInput(attrs={'placeholder': 'Örn: Parol 500mg'}),
-            'instructions': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Örn: Sabah-akşam tok karnına 1 tablet'}),
-            'planned_times': forms.TextInput(attrs={'placeholder': 'Örn: 08:00, 20:00'}),
+            'medication_name': forms.TextInput(attrs={'placeholder': 'e.g., Paracetamol 500mg'}),
+            'instructions': forms.Textarea(attrs={'rows': 3, 'placeholder': 'e.g., Take 1 tablet twice daily after meals'}),
+            'planned_times': forms.TextInput(attrs={'placeholder': 'e.g., 08:00, 20:00'}),
         }
         error_messages = {
             'medication_name': {
-                'required': 'İlaç adı zorunludur.',
+                'required': 'Medication name is required.',
             },
             'instructions': {
-                'required': 'Kullanım talimatı zorunludur.',
+                'required': 'Usage instructions are required.',
             },
             'planned_times': {
-                'required': 'Planlanan saatler zorunludur.',
+                'required': 'Planned times are required.',
             },
-        }
+        }s
