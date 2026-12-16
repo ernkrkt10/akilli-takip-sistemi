@@ -2,6 +2,9 @@ from datetime import date, time
 from django.test import TestCase
 from django.contrib.auth.models import User
 from core.models import Appointment, MedicationPlan, DoseStatusRecord
+from django.core.exceptions import ValidationError
+from django.db import IntegrityError
+
 
 
 class ModelTests(TestCase):
@@ -35,3 +38,22 @@ class ModelTests(TestCase):
         self.assertEqual(Appointment.objects.count(), 0)
         self.assertEqual(MedicationPlan.objects.count(), 0)
         self.assertEqual(DoseStatusRecord.objects.count(), 0)
+
+    def test_model_validation_error(self):
+        invalid_appt = Appointment(owner=self.user)
+        invalid_dose = DoseStatusRecord(plan=self.plan, status='WrongStatus')
+
+        with self.assertRaises(ValidationError):
+            invalid_appt.full_clean()
+        with self.assertRaises(ValidationError):
+            invalid_dose.full_clean()
+
+    def test_database_integrity_error(self):
+        with self.assertRaises(IntegrityError):
+            Appointment.objects.create(
+                owner=None,
+                date=date(2026, 12, 20),
+                time=time(10, 30),
+                doctor_or_clinic='Dr. Demir',
+                reason='Kontrol'
+            )
