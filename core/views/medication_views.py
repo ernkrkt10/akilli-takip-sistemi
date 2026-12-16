@@ -19,12 +19,12 @@ def medication_create(request):
             plan = form.save(commit=False)
             plan.owner = request.user
             plan.save()
-            messages.success(request, 'İlaç planı başarıyla oluşturuldu.')
+            messages.success(request, 'Medication plan created successfully.')
             return redirect('medication_list')
     else:
         form = MedicationPlanForm()
 
-    return render(request, 'medications/form.html', {'form': form, 'action': 'Oluştur'})
+    return render(request, 'medications/form.html', {'form': form, 'action': 'Create'})
 
 
 @login_required
@@ -34,7 +34,7 @@ def medication_update(request, pk):
         form = MedicationPlanForm(request.POST, instance=plan)
         if form.is_valid():
             form.save()
-            messages.success(request, 'İlaç planı başarıyla güncellendi.')
+            messages.success(request, 'Medication plan updated successfully.')
             return redirect('medication_list')
     else:
         form = MedicationPlanForm(instance=plan)
@@ -42,7 +42,7 @@ def medication_update(request, pk):
     return render(
         request,
         'medications/form.html',
-        {'form': form, 'plan': plan, 'action': 'Güncelle'},
+        {'form': form, 'plan': plan, 'action': 'Update'},
     )
 
 
@@ -51,7 +51,7 @@ def medication_delete(request, pk):
     plan = get_object_or_404(MedicationPlan, pk=pk, owner=request.user)
     if request.method == 'POST':
         plan.delete()
-        messages.success(request, 'İlaç planı silindi.')
+        messages.success(request, 'Medication plan deleted.')
         return redirect('medication_list')
 
     return render(request, 'medications/confirm_delete.html', {'plan': plan})
@@ -65,7 +65,7 @@ def dose_record_create(request, pk):
         valid_statuses = {choice[0] for choice in DoseStatusRecord.STATUS_CHOICES}
         if status in valid_statuses:
             DoseStatusRecord.objects.create(plan=plan, status=status)
-            messages.success(request, f'Doz durumu "{status}" olarak kaydedildi.')
+            messages.success(request, f'Dose status recorded as "{status}".')
         else:
-            messages.error(request, 'Geçersiz doz durumu seçildi.')
+            messages.error(request, 'Invalid dose status selected.')
     return redirect('medication_list')

@@ -91,4 +91,4 @@ class MedicationPlanForm(forms.ModelForm):
             'planned_times': {
                 'required': 'Planned times are required.',
             },
-        }s
+        }
