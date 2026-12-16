@@ -19,12 +19,12 @@ def appointment_create(request):
             appointment = form.save(commit=False)
             appointment.owner = request.user
             appointment.save()
-            messages.success(request, 'Randevu başarıyla oluşturuldu.')
+            messages.success(request, 'Appointment created successfully.')
             return redirect('appointment_list')
     else:
         form = AppointmentForm()
 
-    return render(request, 'appointments/form.html', {'form': form, 'action': 'Oluştur'})
+    return render(request, 'appointments/form.html', {'form': form, 'action': 'Create'})
 
 
 @login_required
@@ -34,7 +34,7 @@ def appointment_update(request, pk):
         form = AppointmentForm(request.POST, instance=appointment)
         if form.is_valid():
             form.save()
-            messages.success(request, 'Randevu başarıyla güncellendi.')
+            messages.success(request, 'Appointment updated successfully.')
             return redirect('appointment_list')
     else:
         form = AppointmentForm(instance=appointment)
@@ -42,7 +42,7 @@ def appointment_update(request, pk):
     return render(
         request,
         'appointments/form.html',
-        {'form': form, 'appointment': appointment, 'action': 'Güncelle'},
+        {'form': form, 'appointment': appointment, 'action': 'Update'},
     )
 
 
@@ -51,7 +51,7 @@ def appointment_delete(request, pk):
     appointment = get_object_or_404(Appointment, pk=pk, owner=request.user)
     if request.method == 'POST':
         appointment.delete()
-        messages.success(request, 'Randevu silindi.')
+        messages.success(request, 'Appointment deleted.')
         return redirect('appointment_list')
 
     return render(request, 'appointments/confirm_delete.html', {'appointment': appointment})

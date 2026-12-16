@@ -13,7 +13,7 @@ def register_view(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            messages.success(request, 'Hesabınız başarıyla oluşturuldu.')
+            messages.success(request, 'Your account has been created successfully.')
             return redirect('appointment_list')
     else:
         form = UserRegistrationForm()
@@ -30,7 +30,7 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-            messages.success(request, 'Başarıyla giriş yaptınız.')
+            messages.success(request, 'You have signed in successfully.')
             next_url = request.GET.get('next')
             return redirect(next_url or 'appointment_list')
     else:
@@ -41,5 +41,5 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
-    messages.info(request, 'Çıkış yapıldı.')
+    messages.info(request, 'You have been signed out.')
     return redirect('login')
