@@ -1,4 +1,5 @@
-
+import datetime
+from django.utils import timezone
 from django.test import TestCase
 from core.forms import AppointmentForm, MedicationPlanForm
 
@@ -24,6 +25,30 @@ class AppointmentFormTests(TestCase):
 
         self.assertFalse(form.is_valid())
         self.assertIn('date', form.errors)
+
+    def test_appointment_form_rejects_past_date(self):
+        yesterday = timezone.localdate() - datetime.timedelta(days=1)
+        form = AppointmentForm(data={
+            'date': yesterday.isoformat(),
+            'time': '10:30',
+            'doctor_or_clinic': 'Dr. Demir',
+            'reason': 'Routine checkup',
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertIn('date', form.errors)
+
+    def test_appointment_form_accepts_future_date(self):
+        tomorrow = timezone.localdate() + datetime.timedelta(days=1)
+        form = AppointmentForm(data={
+            'date': tomorrow.isoformat(),
+            'time': '10:30',
+            'doctor_or_clinic': 'Dr. Demir',
+            'reason': 'Routine checkup',
+        })
+
+        self.assertTrue(form.is_valid())
+        
 
 
 class MedicationPlanFormTests(TestCase):
