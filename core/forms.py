@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from .models import Appointment, MedicationPlan
-
+from django.utils import timezone
 
 class UserRegistrationForm(UserCreationForm):
     email = forms.EmailField(
@@ -70,6 +70,12 @@ class AppointmentForm(forms.ModelForm):
                 'required': 'Reason for the appointment is required.',
             },
         }
+    def clean_date(self):
+        date = self.cleaned_data.get('date')
+        if date and date < timezone.localdate():
+            if not (self.instance.pk and date == self.instance.date):
+                raise forms.ValidationError('Appointment date cannot be in the past.')
+        return date
 
 
 class MedicationPlanForm(forms.ModelForm):

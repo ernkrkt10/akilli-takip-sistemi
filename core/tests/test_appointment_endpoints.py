@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 from core.models import Appointment
-
+from django.utils import timezone
 
 class AppointmentEndpointsIntegrationTest(TestCase):
     def setUp(self):
@@ -47,7 +47,7 @@ class AppointmentEndpointsIntegrationTest(TestCase):
     def test_create_appointment_assigns_owner_and_redirects(self):
         self.client.login(username='patient_a', password='PasswordA123!')
         data = {
-            'date': '2026-12-25',
+            'date': (timezone.localdate() + datetime.timedelta(days=8)).isoformat(),
             'time': '09:15',
             'doctor_or_clinic': 'Acıbadem Göz Kliniği',
             'reason': 'Göz muayenesi',
@@ -60,7 +60,7 @@ class AppointmentEndpointsIntegrationTest(TestCase):
     def test_update_own_appointment_succeeds(self):
         self.client.login(username='patient_a', password='PasswordA123!')
         data = {
-            'date': '2026-12-21',
+            'date': (timezone.localdate() + datetime.timedelta(days=5)).isoformat(),
             'time': '11:00',
             'doctor_or_clinic': 'Dr. Ayşe Yılmaz - Kardiyoloji',
             'reason': 'Güncellenmiş kontrol',
@@ -92,3 +92,17 @@ class AppointmentEndpointsIntegrationTest(TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertFalse(Appointment.objects.filter(pk=self.appointment_a.pk).exists())
+
+    def test_create_appointment_with_past_date_is_rejected(self):
+        self.client.login(username='patient_a', password='PasswordA123!')
+        yesterday = timezone.localdate() - datetime.timedelta(days=1)
+        data = {
+            'date': yesterday.isoformat(),
+            'time': '09:15',
+            'doctor_or_clinic': 'Geçmiş Klinik',
+            'reason': 'Dün için randevu',
+        }
+        response = self.client.post(reverse('appointment_create'), data=data)
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(Appointment.objects.filter(doctor_or_clinic='Geçmiş Klinik').exists())
+        self.assertContains(response, 'Appointment date cannot be in the past.')
