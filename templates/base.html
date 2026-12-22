@@ -1,3 +1,4 @@
+
 {% comment %}
   CONTRACT FOR BACKEND (urls.py) - base.html depends on these URL names:
     login            -> /login/
@@ -5,6 +6,8 @@
     register         -> /register/
     appointment_list -> /appointments/
     medication_list  -> /medications/
+    dashboard        -> /dashboard/
+    history          -> /history/
   All templates must {% extends "base.html" %} and fill {% block title %} and {% block content %}.
   Use Django messages (messages.success / messages.error) for alerts.
 {% endcomment %}
@@ -27,6 +30,8 @@
     {% url 'login' as login_url %}
     {% url 'register' as register_url %}
     {% url 'logout' as logout_url %}
+    {% url 'dashboard' as dashboard_url %}
+    {% url 'history' as history_url %}
 
     <header class="site-header">
         <nav class="navbar" aria-label="Main navigation">
@@ -36,6 +41,18 @@
 
             <ul class="nav-links">
                 {% if user.is_authenticated %}
+                    <li>
+                        <a href="{{ dashboard_url }}"
+                           class="{% if request.path == '/dashboard/' %}active{% endif %}">
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ history_url }}"
+                           class="{% if request.path == '/history/' %}active{% endif %}">
+                            History
+                        </a>
+                    </li>
                     <li>
                         <a href="{{ appointment_list_url }}"
                            class="{% if appointment_list_url and request.path|slice:':14' == '/appointments/' %}active{% endif %}">
