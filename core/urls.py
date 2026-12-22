@@ -5,7 +5,7 @@ from core.views.appointment_views import (
     appointment_list,
     appointment_update,
 )
-from core.views.auth_views import login_view, logout_view, register_view
+from core.views.auth_views import home_view, login_view, logout_view, register_view
 from core.views.dashboard_views import dashboard_view
 from core.views.history_views import history_view
 from core.views.medication_views import (
@@ -17,6 +17,7 @@ from core.views.medication_views import (
 )
 
 urlpatterns = [
+    path('', home_view, name='home'),
     path('register/', register_view, name='register'),
     path('login/', login_view, name='login'),
     path('logout/', logout_view, name='logout'),

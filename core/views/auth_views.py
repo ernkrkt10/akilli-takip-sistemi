@@ -4,6 +4,11 @@ from django.shortcuts import redirect, render
 from core.forms import LoginForm, UserRegistrationForm
 
 
+def home_view(request):
+    if request.user.is_authenticated:
+        return redirect('dashboard')
+    return redirect('login')
+
 def register_view(request):
     if request.user.is_authenticated:
         return redirect('appointment_list')
@@ -23,7 +28,7 @@ def register_view(request):
 
 def login_view(request):
     if request.user.is_authenticated:
-        return redirect('appointment_list')
+        return redirect('dashboard')
 
     if request.method == 'POST':
         form = LoginForm(request, data=request.POST)
@@ -32,7 +37,7 @@ def login_view(request):
             login(request, user)
             messages.success(request, 'You have signed in successfully.')
             next_url = request.GET.get('next')
-            return redirect(next_url or 'appointment_list')
+            return redirect(next_url or 'dashboard')
     else:
         form = LoginForm()
 
@@ -42,4 +47,8 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     messages.info(request, 'You have been signed out.')
+    return redirect('login')
+def home_view(request):
+    if request.user.is_authenticated:
+        return redirect('dashboard')
     return redirect('login')
