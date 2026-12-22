@@ -1,1 +1,92 @@
-{% extends "base.html" %}{% block title %}History{% endblock %}{% block content %}<h1>History</h1><h2>Past Appointments</h2><ul>{% for a in past_appointments %}<li>{{ a.doctor_or_clinic }} - {{ a.date }} {{ a.time }}</li>{% endfor %}</ul><h2>Dose History</h2><ul>{% for d in dose_history %}<li>{{ d.plan.medication_name }} - {{ d.status }} ({{ d.recorded_at }})</li>{% endfor %}</ul>{% endblock %}
+
+{% extends "base.html" %}
+
+{% block title %}Health History{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Health History</h1>
+        <p>Review your past appointments and medication records.</p>
+    </div>
+</div>
+
+<section class="card">
+    <h2>Past Appointments</h2>
+
+    {% if past_appointments %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Doctor / Clinic</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in past_appointments %}
+                        <tr>
+                            <td>{{ appointment.date|date:"d.m.Y" }}</td>
+                            <td>{{ appointment.time|time:"H:i" }}</td>
+                            <td>{{ appointment.doctor_or_clinic }}</td>
+                            <td>{{ appointment.reason|linebreaksbr }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>You have no past appointments.</p>
+        </div>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Medication Dose History</h2>
+
+    {% if dose_history %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Medication</th>
+                        <th>Status</th>
+                        <th>Recorded Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dose in dose_history %}
+                        <tr>
+                            <td>{{ dose.plan.medication_name }}</td>
+                            <td>
+                                <span class="badge badge-{{ dose.status|lower }}">
+                                    {{ dose.get_status_display }}
+                                </span>
+                            </td>
+                            <td>{{ dose.recorded_at|date:"d.m.Y, H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>You have no medication dose records yet.</p>
+        </div>
+    {% endif %}
+</section>
+
+<div class="actions">
+    <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+    <a href="{% url 'medication_list' %}" class="btn btn-primary">
+        View Medications
+    </a>
+</div>
+
+{% endblock %}
