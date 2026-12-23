@@ -1,16 +1,25 @@
-# CareTrack (`akilli-takip-sistemi`)
+﻿# CareTrack (`akilli-takip-sistemi`)
 
-A web-based health tracking system for managing medical appointments, medication plans, and daily dose records.
+A Django-based personal appointment and medication tracking web application with user authentication, privacy isolation, automated tests, and load testing via Locust.
+
+## Tech Stack
+- Backend: Django 6.1.4 (Python)
+- Database: SQLite
+- Testing: Django Test Framework & Locust
 
 ## Setup Instructions
+1. `git clone https://github.com/ernkrkt10/akilli-takip-sistemi.git`
+2. `cd akilli-takip-sistemi`
+3. `python -m venv venv`
+4. `.\venv\Scripts\Activate.ps1`
+5. `pip install -r requirements.txt`
+6. `python manage.py migrate`
+7. `python manage.py runserver`
 
-1. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate
-# Akıllı Takip Sistemi
+## Running Tests
+- All tests: `python manage.py test -v 2`
+- Endpoint tests: `python manage.py test core.tests.test_auth_endpoints core.tests.test_appointment_endpoints core.tests.test_medication_endpoints -v 2`
+- E2E tests: `python manage.py test core.tests.test_e2e_workflows -v 2`
 
-Kronik rahatsızlığı olan bireylerin ve yaşlıların hastane randevularını, ilaç saatlerini ve semptomlarını takip etmelerine yardımcı olan akıllı bir web uygulamasıdır. Sistem, kullanıcılara veya yakınlarına SMS bildirimleri gönderirken doktorlar için randevu öncesinde özet sağlık raporları oluşturur.
-
-**Geliştirici Ekip:** Eren Korkut, Rabia Hatice Beyhan ve Osman Berk Cerit
-**Kullanılan Teknolojiler:** Python, PostgreSQL (detaylandırılacak)
+## Load Testing
+- `locust -f locustfile.py --host=http://127.0.0.1:8000`
